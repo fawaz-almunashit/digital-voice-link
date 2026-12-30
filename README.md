@@ -7,13 +7,18 @@ A complete digital communication chain in MATLAB. Four seconds of audio are samp
 ## The chain
 
 ```mermaid
-flowchart LR
-    A[Audio<br>8,192 samples/s] --> B[8-bit μ-law PCM<br>65,536 bit/s]
-    B --> C[QPSK<br>modulator]
-    C --> D[Noisy channel<br>AWGN]
-    D --> E[Matched-filter<br>receiver]
-    E --> F[PCM decoder<br>and expander]
-    F --> G[Audio]
+%%{init: {"flowchart": {"rankSpacing": 32, "nodeSpacing": 32, "padding": 10}}}%%
+flowchart TB
+    subgraph TX[Transmitter]
+        direction LR
+        A[Audio<br>8,192 samples/s] --> B[μ-law PCM<br>65,536 bit/s] --> C[QPSK<br>modulator]
+    end
+    N[Noisy channel, AWGN]
+    subgraph RX[Receiver]
+        direction LR
+        D[Matched filter<br>and decision] --> E[PCM decoder<br>and expander] --> F[Audio]
+    end
+    TX --> N --> RX
 ```
 
 ## Results
