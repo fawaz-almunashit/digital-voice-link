@@ -1,0 +1,40 @@
+BenchTwin serial monitor (9600 baud) - Arduino Uno "Manchester TX-RX", simulation at 1x
+[Arduino Uno reset]
+Manchester link: TX Tb = 22 ms, RX told Tb = 20 ms
+TX frame 1: test byte 0xB2 = 10110010
+RX frame 1: recovered Tb = 22.21 ms (own clock 20.0 ms)
+   data: 0xB2 = 10110010 | checksum OK
+   frames OK: 1, rejected: 0
+   TX sent 40 bits | time high: NRZ 47.5 %, Manchester 50.0 %
+TX frame 2: text "COMM-2035"
+RX frame 2: recovered Tb = 22.42 ms (own clock 20.0 ms)
+   data: "COMM-2035" | checksum OK
+   frames OK: 2, rejected: 0
+   TX sent 104 bits | time high: NRZ 45.2 %, Manchester 50.0 %
+TX frame 3: test byte 0xB2 = 10110010 + channel error: bit 28 loses its mid-bit transition
+RX frame 3: CODE VIOLATION, bit 28 has no mid-bit transition -> frame rejected
+   frames OK: 2, rejected: 1
+   TX sent 40 bits | time high: NRZ 47.5 %, Manchester 48.8 %
+TX frame 4: test byte 0xB2 = 10110010
+RX frame 4: recovered Tb = 22.36 ms (own clock 20.0 ms)
+   data: 0xB2 = 10110010 | checksum OK
+   frames OK: 3, rejected: 1
+   TX sent 40 bits | time high: NRZ 47.5 %, Manchester 50.0 %
+TX frame 5: text "COMM-2035"
+RX frame 5: recovered Tb = 22.46 ms (own clock 20.0 ms)
+   data: "COMM-2035" | checksum OK
+   frames OK: 4, rejected: 1
+   TX sent 104 bits | time high: NRZ 45.2 %, Manchester 50.0 %
+TX frame 6: test byte 0xB2 = 10110010 + channel error: bit 28 loses its mid-bit transition
+RX frame 6: CODE VIOLATION, bit 28 has no mid-bit transition -> frame rejected
+   frames OK: 4, rejected: 2
+   TX sent 40 bits | time high: NRZ 47.5 %, Manchester 48.8 %
+TX frame 7: test byte 0xB2 = 10110010
+RX frame 7: recovered Tb = 22.41 ms (own clock 20.0 ms)
+   data: 0xB2 = 10110010 | checksum OK
+   frames OK: 5, rejected: 2
+   TX sent 40 bits | time high: NRZ 47.5 %, Manchester 50.0 %
+TX frame 8: text "COMM-2035"
+RX frame 8: recovered Tb = 22.20 ms (own clock 20.0 ms)
+   data: "COMM-2035" | checksum OK
+   frames OK: 6, rejected: 2

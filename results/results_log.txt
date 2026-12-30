@@ -1,0 +1,47 @@
+==== Digital audio link: Communication Systems project ====
+
+1) Aliasing, fs = 10 kHz:
+     3.0 kHz  ->  appears at  3.0 kHz
+     7.0 kHz  ->  appears at  3.0 kHz
+     9.0 kHz  ->  appears at  1.0 kHz
+    13.0 kHz  ->  appears at  3.0 kHz
+
+2) Source: handel.mat (ships with MATLAB), fs = 8192 Hz, 32768 samples (4.0 s)
+   Peak-to-rms (crest) factor = 12.2 dB
+   SQNR at n = 8: sinusoid 49.79 dB (theory 49.92 dB), audio uniform 38.03 dB, audio mu-law 37.73 dB
+   Slope of the sinusoid curve (n = 6..12): 6.06 dB per bit
+
+3) mu-law (mu = 255, 8 bits): SQNR 36.0..38.7 dB from -34 dB to 0 dB input level
+   At -40 dB: uniform 9.3 dB, mu-law 34.0 dB
+
+4) PCM: n = 8 bits, fs = 8192 Hz -> Rb = 65536 bit/s, 262144 bits in 4 s
+   Audio SNR after mu-law PCM (no channel errors): 37.73 dB
+   Null-to-null bandwidth: BPSK 2Rb = 131.1 kHz, QPSK 2Rs = 65.5 kHz
+
+5) Line codes: PSD at dc / peak -> NRZ 0.99, Manchester 0.000, AMI 0.014
+
+7) Matched filter: E = 4.0e-03, sigma0^2 sim 2.019e-06 (theory 2.000e-06), (S/N)_T sim 7.92 = 8.99 dB (theory 8 = 9.03 dB)
+
+8) BER (simulated | theory):
+   Eb/N0      BPSK      QPSK      BFSK       OOK | Q(2Eb/N0)  Q(Eb/N0)
+     0 dB  7.86e-02  7.82e-02  1.61e-01  1.57e-01 |  7.86e-02  1.59e-01
+     1 dB  5.55e-02  5.66e-02  1.30e-01  1.31e-01 |  5.63e-02  1.31e-01
+     2 dB  3.76e-02  3.77e-02  1.05e-01  1.04e-01 |  3.75e-02  1.04e-01
+     3 dB  2.30e-02  2.28e-02  7.89e-02  7.90e-02 |  2.29e-02  7.89e-02
+     4 dB  1.23e-02  1.27e-02  5.55e-02  5.66e-02 |  1.25e-02  5.65e-02
+     5 dB  6.07e-03  5.94e-03  3.78e-02  3.72e-02 |  5.95e-03  3.77e-02
+     6 dB  2.49e-03  2.41e-03  2.33e-02  2.34e-02 |  2.39e-03  2.30e-02
+     7 dB  8.28e-04  7.82e-04  1.28e-02  1.23e-02 |  7.73e-04  1.26e-02
+     8 dB  1.96e-04  1.91e-04  5.87e-03  5.68e-03 |  1.91e-04  6.00e-03
+     9 dB  3.25e-05  3.50e-05  2.27e-03  2.45e-03 |  3.36e-05  2.41e-03
+    10 dB  3.25e-06  5.25e-06  7.90e-04  7.58e-04 |  3.87e-06  7.83e-04
+
+9) End to end (4 s of audio, 262144 bits per run):
+   Eb/N0   BER measured   BER theory    audio SNR
+    12 dB     0.00e+00      9.01e-09     37.73 dB
+     8 dB     1.68e-04      1.91e-04     28.95 dB
+     4 dB     1.26e-02      1.25e-02     10.96 dB
+     0 dB     7.84e-02      7.86e-02      3.14 dB
+   PCM-only limit: 37.73 dB
+
+Done in 78.2 s. Figures, audio and log are in results/
