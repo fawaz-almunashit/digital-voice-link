@@ -27,10 +27,10 @@ Sending the 262,144 bits of the clip through the QPSK link:
 
 | Eb/N0 | Measured bit error rate | Theory | Audio SNR at the output |
 | --- | --- | --- | --- |
-| 12 dB | no errors | 9.0 × 10⁻⁹ | 37.7 dB |
-| 8 dB | 1.7 × 10⁻⁴ | 1.9 × 10⁻⁴ | 29.0 dB |
-| 4 dB | 1.3 × 10⁻² | 1.3 × 10⁻² | 11.0 dB |
-| 0 dB | 7.8 × 10⁻² | 7.9 × 10⁻² | 3.1 dB |
+| 12 dB | no errors | 9.0&nbsp;×&nbsp;10⁻⁹ | 37.7 dB |
+| 8 dB | 1.7&nbsp;×&nbsp;10⁻⁴ | 1.9&nbsp;×&nbsp;10⁻⁴ | 29.0 dB |
+| 4 dB | 1.3&nbsp;×&nbsp;10⁻² | 1.3&nbsp;×&nbsp;10⁻² | 11.0 dB |
+| 0 dB | 7.8&nbsp;×&nbsp;10⁻² | 7.9&nbsp;×&nbsp;10⁻² | 3.1 dB |
 
 At 12 dB the output reaches the 37.7 dB limit set by the PCM itself: the channel costs no quality.
 
